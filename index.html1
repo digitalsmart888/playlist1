@@ -2,6 +2,73 @@
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
+<title>Playlist</title>
+<style>
+    body { font-family: Arial; background: #f5f7fa; padding: 20px; }
+    h2 { color: #1a73e8; }
+    .player-box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 350px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .playlist-item {
+        padding: 10px;
+        cursor: pointer;
+        border-bottom: 1px solid #ddd;
+        color: #1a73e8;
+        font-weight: bold;
+    }
+    .playlist-item:hover {
+        background: #eaf2ff;
+    }
+</style>
+</head>
+<body>
+
+<h2>🎧 Миний Playlist</h2>
+
+<div class="player-box">
+    <audio id="audioPlayer" controls style="width:100%;">
+        Тоглуулагч дэмжихгүй байна.
+    </audio>
+
+    <div class="playlist-item" data-src="https://docs.google.com/uc?export=download&id=1AkfZ6astL_WnTodV455PJo6kBafGIsLe">
+        🎵 Амьдралын Дуу
+    </div>
+
+    <div class="playlist-item" data-src="https://docs.google.com/uc?export=download&id=1jt7S17Z54n5UuwL5HNqRSEuiyxHhhvyL">
+        🎵 Сэтгэлийн Хөндий
+    </div>
+
+    <div class="playlist-item" data-src="https://docs.google.com/uc?export=download&id=1v4bAk5fpB58uSeuaW5unA6enq42-2xKi">
+        🎵 Дурсамжууд
+    </div>
+
+    <div class="playlist-item" data-src="https://docs.google.com/uc?export=download&id=1j7gdp2uXAoG6rPZliQ1XMexUyf2itzHZ">
+        🎵 Зүрхний Аялгуу
+    </div>
+</div>
+
+<script>
+    const player = document.getElementById('audioPlayer');
+    const items = document.querySelectorAll('.playlist-item');
+
+    items.forEach(item => {
+        item.addEventListener('click', () => {
+            player.src = item.getAttribute('data-src');
+            player.play();
+        });
+    });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
 <title>Playlist - DigitalSmart</title>
 <style>
   body {
